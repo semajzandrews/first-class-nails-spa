@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ===== First Class Nails & Spa · "Look Close" =====
+   Sapphire jewel-tone fine-art gallery. Dark-jewel dominant,
+   bone as secondary paper. Display: Zodiak. Body: Satoshi. */
+
+:root {
+  --night: #0a1130;      /* dominant deep sapphire-ink */
+  --night-2: #0c1640;    /* raised panel */
+  --night-3: #081027;    /* deepest */
+  --bone: #f1e8d6;       /* warm bone, secondary light ground */
+  --bone-2: #e8dcc4;
+  --ink: #0a0f24;        /* text on bone */
+  --lapis: #2f49d0;      /* primary accent */
+  --lapis-lum: #6883ff;  /* luminous accent / glow */
+  --pearl: #c6d1ec;      /* cool metallic secondary */
+  --bone-soft: #ece4d2;  /* body text on night */
+  --bone-dim: #a9b0c9;   /* muted text on night */
+  --hair: rgba(198, 209, 236, 0.18); /* hairline rules */
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+  --color-bone: var(--bone);
+  --color-bone-2: var(--bone-2);
+  --color-ink: var(--ink);
+  --color-lapis: var(--lapis);
+  --color-lapis-lum: var(--lapis-lum);
+  --color-pearl: var(--pearl);
+  --color-bone-soft: var(--bone-soft);
+  --color-bone-dim: var(--bone-dim);
+  --font-display: "Zodiak", Georgia, serif;
+  --font-body: "Satoshi", system-ui, sans-serif;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--night);
+  color: var(--bone-soft);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+.font-display { font-family: "Zodiak", Georgia, serif; }
+
+::selection { background: var(--lapis); color: #fff; }
+
+/* ---- focus visibility (a11y gate) ---- */
+:focus-visible {
+  outline: 2px solid var(--lapis-lum);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ===== component layer (display-setting classes live here so
+   Tailwind utilities like `hidden` can override) ===== */
+@layer components {
+  .btn-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--lapis);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .btn-call:hover { background: var(--lapis-lum); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--hair);
+    color: var(--bone-soft);
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-ghost:hover { border-color: var(--lapis-lum); color: #fff; }
+}
+
+/* ---- kicker / eyebrow ---- */
+.kicker {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lapis-lum);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.kicker::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: var(--lapis-lum);
+  display: inline-block;
+}
+
+.hair { height: 1px; width: 100%; background: var(--hair); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; }
+
+/* ===== reveal pattern (visible-by-default safe) =====
+   Not armed (no JS / reduced-motion / hidden tab) => fully visible.
+   Armed => hide until .in is added by the observer/fallback. */
+.reveal { opacity: 1; transform: none; }
+html.reveal-armed .reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+html.reveal-armed .reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.85s cubic-bezier(0.16, 0.84, 0.44, 1),
+    transform 0.85s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+
+/* ===== Loupe signature ===== */
+/* position comes from the `absolute inset-0` utilities on the element;
+   setting it here (unlayered) would beat the utility (Tailwind v4) and
+   collapse the stage to height 0. */
+.loupe-stage {
+  overflow: hidden;
+  --mx: 50%;
+  --my: 44%;
+  --r: clamp(82px, 21vw, 172px);
+}
+.loupe-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+/* base: graded deep-sapphire duotone, soft */
+.loupe-base {
+  filter: grayscale(0.78) brightness(0.46) contrast(1.06);
+}
+.loupe-base-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 17, 48, 0.55), rgba(8, 16, 39, 0.86)),
+    radial-gradient(120% 90% at 50% 32%, rgba(47, 73, 208, 0.55), transparent 60%);
+  mix-blend-mode: normal;
+}
+/* reveal: true colour, sharp, masked to the lens circle */
+.loupe-reveal {
+  filter: saturate(1.06) contrast(1.04) brightness(1.04);
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    #000 0,
+    #000 calc(100% - 1px),
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    #000 0,
+    #000 calc(100% - 1px),
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* the lens ring + glow */
+.loupe-ring {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1.5px rgba(198, 209, 236, 0.85),
+    0 0 0 7px rgba(47, 73, 208, 0.28), 0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 40px rgba(104, 131, 255, 0.16);
+}
+.loupe-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.22),
+    transparent 42%
+  );
+}
+
+/* ---- work filmstrip ---- */
+.filmstrip {
+  display: flex;
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  width: max-content;
+  will-change: transform;
+}
+.filmstrip.drift { animation: drift 46s linear infinite; }
+.filmstrip-wrap:hover .filmstrip.drift,
+.filmstrip-wrap.dragging .filmstrip.drift { animation-play-state: paused; }
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- map grade ---- */
+.map-grade {
+  filter: grayscale(0.4) saturate(0.85) contrast(1.02) brightness(0.92)
+    sepia(0.12) hue-rotate(185deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip.drift { animation: none; }
+  html.reveal-armed .reveal:not(.in) { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}
