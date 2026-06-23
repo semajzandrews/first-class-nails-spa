@@ -3,13 +3,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://first-class-nails-spa.vercel.app"),
-  title: "First Class Nails & Spa | South Orange Nail Artistry Since 2011",
+  title: "First Class Nails & Spa | The Lacquer Room, South Orange NJ",
   description:
-    "A South Orange nail studio fourteen years in the making. Hand-painted manicures, deluxe pedicures, threading, waxing and massage at 129 South Orange Ave. Walk-ins welcome.",
+    "A South Orange nail studio where color is the craft. Hand-painted manicures, deluxe pedicures, gel and acrylic, threading, waxing and a short massage at 129 South Orange Ave. Walk-ins welcome.",
   openGraph: {
-    title: "First Class Nails & Spa | South Orange",
+    title: "First Class Nails & Spa | South Orange Village",
     description:
-      "Fourteen years of small, perfect things. Hand-painted nail artistry in the heart of South Orange Village.",
+      "Color is the craft. Hand-painted nail artistry, deluxe pedicures and spa care on South Orange Avenue.",
     type: "website",
     locale: "en_US",
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "First Class Nails & Spa | South Orange",
     description:
-      "Fourteen years of small, perfect things. South Orange nail artistry.",
+      "Color is the craft. Hand-painted nail artistry in South Orange Village.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
         <link
-          href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,700,701&f[]=satoshi@400,500,700,900&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=author@400,500,600,700&display=swap"
           rel="stylesheet"
         />
       </head>

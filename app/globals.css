@@ -1,231 +1,265 @@
 @import "tailwindcss";
 
-/* ===== First Class Nails & Spa · "Look Close" =====
-   Sapphire jewel-tone fine-art gallery. Dark-jewel dominant,
-   bone as secondary paper. Display: Zodiak. Body: Satoshi. */
+/* =====================================================================
+   First Class Nails & Spa  ·  "The Lacquer Room"
+   Light editorial gallery on warm oat paper. Deep garnet ink, a single
+   liquid-chrome accent, and ONE live accent token the visitor repaints.
+   Display: Tanker (Fontshare). Body: Author (Fontshare).
+   A complete departure from the prior dark-sapphire "Look Close" build.
+   ===================================================================== */
 
 :root {
-  --night: #0a1130;      /* dominant deep sapphire-ink */
-  --night-2: #0c1640;    /* raised panel */
-  --night-3: #081027;    /* deepest */
-  --bone: #f1e8d6;       /* warm bone, secondary light ground */
-  --bone-2: #e8dcc4;
-  --ink: #0a0f24;        /* text on bone */
-  --lapis: #2f49d0;      /* primary accent */
-  --lapis-lum: #6883ff;  /* luminous accent / glow */
-  --pearl: #c6d1ec;      /* cool metallic secondary */
-  --bone-soft: #ece4d2;  /* body text on night */
-  --bone-dim: #a9b0c9;   /* muted text on night */
-  --hair: rgba(198, 209, 236, 0.18); /* hairline rules */
+  --oat: #f4efe6;        /* dominant warm paper ground */
+  --oat-2: #ece4d6;      /* raised panel / band */
+  --oat-3: #e2d7c4;      /* deepest paper */
+  --cream: #faf6ef;      /* lightest, hero paper */
+  --ink: #221a18;        /* near-black warm ink (primary text) */
+  --ink-soft: #4a3c38;   /* secondary text */
+  --ink-dim: #8a7a72;    /* muted */
+  --garnet: #7c1230;     /* brand ink, deep oxblood-garnet */
+  --garnet-2: #9c1c3e;   /* lit garnet */
+
+  /* the LIVE accent: repainted by the lacquer chips at runtime */
+  --lac: #9c1c3e;        /* default = lit garnet */
+  --lac-soft: rgba(156, 28, 62, 0.14);
+  --lac-line: rgba(156, 28, 62, 0.30);
+
+  --chrome-1: #b8b2a6;   /* metallic silver-taupe */
+  --chrome-2: #efeae0;   /* chrome highlight */
+  --hair: rgba(34, 26, 24, 0.14);  /* hairline rules on paper */
+  --hair-soft: rgba(34, 26, 24, 0.08);
 }
 
 @theme inline {
-  --color-night: var(--night);
-  --color-night-2: var(--night-2);
-  --color-night-3: var(--night-3);
-  --color-bone: var(--bone);
-  --color-bone-2: var(--bone-2);
+  --color-oat: var(--oat);
+  --color-oat-2: var(--oat-2);
+  --color-oat-3: var(--oat-3);
+  --color-cream: var(--cream);
   --color-ink: var(--ink);
-  --color-lapis: var(--lapis);
-  --color-lapis-lum: var(--lapis-lum);
-  --color-pearl: var(--pearl);
-  --color-bone-soft: var(--bone-soft);
-  --color-bone-dim: var(--bone-dim);
-  --font-display: "Zodiak", Georgia, serif;
-  --font-body: "Satoshi", system-ui, sans-serif;
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-dim: var(--ink-dim);
+  --color-garnet: var(--garnet);
+  --color-garnet-2: var(--garnet-2);
+  --color-lac: var(--lac);
+  --color-chrome-1: var(--chrome-1);
+  --color-chrome-2: var(--chrome-2);
+  --font-display: "Tanker", "Times New Roman", serif;
+  --font-body: "Author", Georgia, serif;
 }
 
 * { -webkit-tap-highlight-color: transparent; }
 
+/* kill horizontal scroll without making body a scroll container */
+html, body { overflow-x: clip; }
 html { scroll-behavior: auto; }
 
 body {
-  background: var(--night);
-  color: var(--bone-soft);
-  font-family: "Satoshi", system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv01";
+  background: var(--oat);
+  color: var(--ink-soft);
+  font-family: "Author", Georgia, serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overscroll-behavior-y: none;
 }
 
-.font-display { font-family: "Zodiak", Georgia, serif; }
+.font-display {
+  font-family: "Tanker", "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
 
-::selection { background: var(--lapis); color: #fff; }
+::selection { background: var(--lac); color: #fff; }
 
-/* ---- focus visibility (a11y gate) ---- */
+@layer base {
+  a { color: inherit; text-decoration: none; }
+}
+
 :focus-visible {
-  outline: 2px solid var(--lapis-lum);
+  outline: 2px solid var(--lac);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* ===== component layer (display-setting classes live here so
-   Tailwind utilities like `hidden` can override) ===== */
-@layer components {
-  .btn-call {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    background: var(--lapis);
-    color: #fff;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    padding: 0.85rem 1.4rem;
-    border-radius: 999px;
-    transition: background 0.25s ease, transform 0.25s ease;
-  }
-  .btn-call:hover { background: var(--lapis-lum); transform: translateY(-1px); }
+/* ---- grain so paper reads as paper, not flat ---- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
 
-  .btn-ghost {
+/* =====================================================================
+   Buttons (display-setting classes in @layer components so utilities win)
+   ===================================================================== */
+@layer components {
+  .btn-fill {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid var(--hair);
-    color: var(--bone-soft);
-    padding: 0.85rem 1.4rem;
-    border-radius: 999px;
-    transition: border-color 0.25s ease, color 0.25s ease;
+    background: var(--lac);
+    color: #faf6ef;
+    font-family: "Author", serif;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    padding: 0.85rem 1.5rem;
+    border-radius: 2px;           /* squared editorial, NOT pills */
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
   }
-  .btn-ghost:hover { border-color: var(--lapis-lum); color: #fff; }
+  .btn-fill:hover { transform: translateY(-1px); box-shadow: 0 10px 24px var(--lac-soft); }
+
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid var(--hair);
+    color: var(--ink);
+    font-family: "Author", serif;
+    padding: 0.85rem 1.4rem;
+    border-radius: 2px;
+    transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  }
+  .btn-line:hover { border-color: var(--lac-line); color: var(--garnet); background: var(--lac-soft); }
 }
 
-/* ---- kicker / eyebrow ---- */
-.kicker {
-  font-family: "Satoshi", sans-serif;
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--lapis-lum);
+/* ---- the marker system: a hand-set "specimen no." tag (bespoke eyebrow) ---- */
+.spec-no {
+  font-family: "Author", serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--garnet);
   display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
+  align-items: baseline;
+  gap: 0.55rem;
 }
-.kicker::before {
+.spec-no::before {
   content: "";
-  width: 1.6rem;
+  align-self: center;
+  width: 1.7rem;
   height: 1px;
-  background: var(--lapis-lum);
+  background: var(--lac-line);
+}
+
+/* a tiny lacquer-drop glyph used as a section delimiter */
+.drop {
+  width: 9px; height: 11px;
+  background: var(--lac);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
   display: inline-block;
+  transform: translateY(1px);
 }
 
-.hair { height: 1px; width: 100%; background: var(--hair); }
-
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; }
-
-/* ===== reveal pattern (visible-by-default safe) =====
-   Not armed (no JS / reduced-motion / hidden tab) => fully visible.
-   Armed => hide until .in is added by the observer/fallback. */
-.reveal { opacity: 1; transform: none; }
-html.reveal-armed .reveal:not(.in) {
-  opacity: 0;
-  transform: translateY(20px);
-}
-html.reveal-armed .reveal.in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.85s cubic-bezier(0.16, 0.84, 0.44, 1),
-    transform 0.85s cubic-bezier(0.16, 0.84, 0.44, 1);
-}
-
-/* ===== Loupe signature ===== */
-/* position comes from the `absolute inset-0` utilities on the element;
-   setting it here (unlayered) would beat the utility (Tailwind v4) and
-   collapse the stage to height 0. */
-.loupe-stage {
-  overflow: hidden;
-  --mx: 50%;
-  --my: 44%;
-  --r: clamp(82px, 21vw, 172px);
-}
-.loupe-img {
-  position: absolute;
-  inset: 0;
+/* =====================================================================
+   SIGNATURE · the live lacquer chips (repaint the page accent)
+   ===================================================================== */
+.chip {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 38%;
-}
-/* base: graded deep-sapphire duotone, soft */
-.loupe-base {
-  filter: grayscale(0.78) brightness(0.46) contrast(1.06);
-}
-.loupe-base-tint {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 17, 48, 0.55), rgba(8, 16, 39, 0.86)),
-    radial-gradient(120% 90% at 50% 32%, rgba(47, 73, 208, 0.55), transparent 60%);
-  mix-blend-mode: normal;
-}
-/* reveal: true colour, sharp, masked to the lens circle */
-.loupe-reveal {
-  filter: saturate(1.06) contrast(1.04) brightness(1.04);
-  -webkit-mask-image: radial-gradient(
-    circle var(--r) at var(--mx) var(--my),
-    #000 0,
-    #000 calc(100% - 1px),
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle var(--r) at var(--mx) var(--my),
-    #000 0,
-    #000 calc(100% - 1px),
-    transparent 100%
-  );
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-/* the lens ring + glow */
-.loupe-ring {
-  position: absolute;
-  left: var(--mx);
-  top: var(--my);
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  transform: translate(-50%, -50%);
+  aspect-ratio: 1 / 1;
   border-radius: 999px;
-  pointer-events: none;
-  box-shadow: 0 0 0 1.5px rgba(198, 209, 236, 0.85),
-    0 0 0 7px rgba(47, 73, 208, 0.28), 0 24px 60px rgba(0, 0, 0, 0.55),
-    inset 0 0 40px rgba(104, 131, 255, 0.16);
+  border: 1px solid rgba(34,26,24,0.18);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16,0.84,0.44,1), box-shadow 0.25s ease;
+  overflow: hidden;
 }
-.loupe-ring::after {
+.chip::after {  /* glossy meniscus highlight, reads as wet lacquer */
   content: "";
   position: absolute;
-  inset: 0;
+  left: 18%; top: 12%;
+  width: 46%; height: 32%;
   border-radius: 999px;
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(255, 255, 255, 0.22),
-    transparent 42%
-  );
+  background: radial-gradient(closest-side, rgba(255,255,255,0.7), transparent 75%);
+  pointer-events: none;
+}
+.chip:hover { transform: translateY(-3px) scale(1.04); }
+.chip[data-on="true"] {
+  box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--lac), 0 10px 22px rgba(0,0,0,0.16);
+  transform: translateY(-3px) scale(1.06);
 }
 
-/* ---- work filmstrip ---- */
-.filmstrip {
+/* the dip well: a headline word whose fill IS the live lacquer, poured */
+.lacquer-word {
+  position: relative;
+  display: inline-block;
+  color: var(--oat-3);                 /* unfilled = pale paper */
+  -webkit-text-fill-color: var(--oat-3);
+}
+.lacquer-word > .fill {
+  position: absolute;
+  inset: 0;
+  color: var(--lac);
+  -webkit-text-fill-color: var(--lac);
+  clip-path: inset(var(--pour, 0%) 0 0 0);   /* pour level driven by JS/scroll */
+  transition: clip-path 0.5s cubic-bezier(0.5,0,0.2,1), color 0.6s ease;
+  will-change: clip-path;
+}
+.lacquer-word > .fill::after {  /* chrome meniscus line at the pour surface */
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--pour, 0%));
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--chrome-2), transparent);
+  opacity: 0.0;
+}
+
+/* =====================================================================
+   Reveal (visible-by-default safe: no JS => fully shown)
+   ===================================================================== */
+.reveal { opacity: 1; transform: none; }
+html.reveal-armed .reveal:not(.in) { opacity: 0; transform: translateY(22px); }
+html.reveal-armed .reveal.in {
+  opacity: 1; transform: none;
+  transition: opacity 0.9s cubic-bezier(0.16,0.84,0.44,1),
+              transform 0.9s cubic-bezier(0.16,0.84,0.44,1);
+}
+
+/* ---- specimen rail (horizontal drift gallery) ---- */
+.rail {
   display: flex;
-  gap: clamp(0.8rem, 2vw, 1.4rem);
+  gap: clamp(0.8rem, 2.2vw, 1.6rem);
   width: max-content;
   will-change: transform;
 }
-.filmstrip.drift { animation: drift 46s linear infinite; }
-.filmstrip-wrap:hover .filmstrip.drift,
-.filmstrip-wrap.dragging .filmstrip.drift { animation-play-state: paused; }
+.rail.drift { animation: drift 60s linear infinite; }
+.rail-wrap:hover .rail.drift,
+.rail-wrap.dragging .rail.drift { animation-play-state: paused; }
 @keyframes drift {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+.no-bar::-webkit-scrollbar { display: none; }
+.no-bar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* ---- map grade ---- */
-.map-grade {
-  filter: grayscale(0.4) saturate(0.85) contrast(1.02) brightness(0.92)
-    sepia(0.12) hue-rotate(185deg);
+/* image frame treatment shared across the build */
+.plate {
+  position: relative;
+  overflow: hidden;
+  background: var(--oat-2);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6), 0 18px 40px rgba(34,26,24,0.10);
+}
+.plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- map grade: faint warm wash, never a filter on the iframe ---- */
+.map-host { position: relative; }
+.map-host iframe { display: block; width: 100%; border: 0; }
+.map-host::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 60%, rgba(124,18,48,0.10)),
+    rgba(124,18,48,0.05);
+  mix-blend-mode: multiply;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .filmstrip.drift { animation: none; }
+  .rail.drift { animation: none; }
   html.reveal-armed .reveal:not(.in) { opacity: 1; transform: none; }
+  .lacquer-word > .fill { transition: none; }
   * { scroll-behavior: auto !important; }
 }
