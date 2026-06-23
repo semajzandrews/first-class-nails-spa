@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-// The loupe mark: a lapis ring on deep sapphire-ink ground.
+// The lacquer-drop mark: a garnet drop on warm oat paper.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,30 +14,18 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0a1130",
+          background: "#f4efe6",
         }}
       >
         <div
           style={{
-            width: 40,
-            height: 40,
-            borderRadius: 999,
-            border: "5px solid #6883ff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 0 0 2px rgba(198,209,236,0.6)",
+            width: 30,
+            height: 38,
+            background: "#9c1c3e",
+            borderRadius: "50% 50% 50% 50% / 62% 62% 38% 38%",
+            boxShadow: "inset 6px 5px 0 rgba(255,255,255,0.28)",
           }}
-        >
-          <div
-            style={{
-              width: 11,
-              height: 11,
-              borderRadius: 999,
-              background: "#f1e8d6",
-            }}
-          />
-        </div>
+        />
       </div>
     ),
     { ...size }
