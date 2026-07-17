@@ -374,7 +374,7 @@ export default function Home() {
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="drop" aria-hidden="true" />
-                Built by{" "}
+                built{" "}
                 <a
                   href="https://bysemaj.com"
                   className="text-cream/80 underline-offset-4 hover:text-[var(--lac)] hover:underline"
