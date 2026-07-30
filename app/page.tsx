@@ -1,8 +1,11 @@
+"use client";
+
 import Nav from "./components/Nav";
 import SmoothScroll from "./components/SmoothScroll";
 import Reveal from "./components/Reveal";
 import LacquerStudio from "./components/LacquerStudio";
 import SpecimenRail from "./components/SpecimenRail";
+import BookTheColor from "./components/BookTheColor";
 
 const SERVICES = [
   { n: "Classic Manicure", d: "Shape, cuticle work, and a flawless single coat that lasts.", t: "Hands" },
@@ -69,9 +72,9 @@ export default function Home() {
                   shade for every mood, on the 100 block of South Orange Avenue.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a href="tel:+19733130027" className="btn-fill">
-                    Call to book
-                  </a>
+                  <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("fcn:book"))} className="btn-fill">
+                    Book your visit
+                  </button>
                   <a href="#work" className="btn-line">
                     See the work
                   </a>
@@ -298,9 +301,9 @@ export default function Home() {
                   </a>
                 </Row>
               </dl>
-              <a href="tel:+19733130027" className="btn-fill mt-8">
-                Call to book your visit
-              </a>
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("fcn:book"))} className="btn-fill mt-8">
+                Book your visit
+              </button>
             </div>
 
             <div className="reveal md:col-span-7" data-delay="120">
@@ -388,6 +391,7 @@ export default function Home() {
           </div>
         </footer>
       </main>
+      <BookTheColor services={SERVICES} />
     </>
   );
 }

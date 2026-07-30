@@ -70,9 +70,13 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
-            <a href="tel:+19733130027" className="btn-fill text-[0.82rem]">
-              Call to book
-            </a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("fcn:book"))}
+              className="btn-fill text-[0.82rem]"
+            >
+              Book your visit
+            </button>
           </div>
 
           {/* mobile: flex spacer + hamburger so wordmark stays visually centered */}
