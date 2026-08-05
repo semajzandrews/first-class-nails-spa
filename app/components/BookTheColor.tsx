@@ -22,23 +22,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-
-
 /**
- * US phone formatting + validation, shared behaviour across every build.
- * Progressively formats to (xxx) xxx-xxxx as the customer types, hard-caps at
- * 10 digits so nothing longer can be entered, and exposes a completeness check
- * the submit gate uses. Non-digits are dropped rather than rejected, so paste
- * of "973-555-0123" or "+1 973 555 0123" still lands correctly.
+ * The mask on this field is the SAME module that formats every number the site
+ * displays (app/lib/phone.ts), so what a client reads on the page is exactly
+ * the shape she types back here. This file used to carry its own copy of the
+ * formatter — that duplication is precisely the drift the phone doctrine exists
+ * to prevent, so it now imports instead.
  */
-export function formatPhone(input: string): string {
-  const d = input.replace(/\D/g, "").replace(/^1(?=\d{10})/, "").slice(0, 10);
-  if (d.length === 0) return "";
-  if (d.length <= 3) return `(${d}`;
-  if (d.length <= 6) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
-  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
-}
-export const isPhoneComplete = (v: string) => v.replace(/\D/g, "").length === 10;
+import { formatAsYouType, isCompletePhone } from "@/app/lib/phone";
 
 type Svc = { n: string; d: string; t: string };
 
@@ -121,7 +112,7 @@ export default function BookTheColor({ services }: { services: Svc[] }) {
   }, [open]);
 
   const needsColor = /manicure|gel|acrylic|art|pedicure/i.test(svc);
-  const ready = !!svc && !!dateKey && !!time && !!name.trim() && isPhoneComplete(phone);
+  const ready = !!svc && !!dateKey && !!time && !!name.trim() && isCompletePhone(phone);
 
   function reset() {
     setDone(false); setSvc(""); setLac(""); setDateKey(""); setTime(""); setName(""); setPhone("");
@@ -277,7 +268,7 @@ export default function BookTheColor({ services }: { services: Svc[] }) {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 12 }}>
                     <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" aria-label="Your name"
                       style={{ background: "transparent", border: "1px solid var(--hair)", padding: "11px 13px", fontSize: 15, color: "var(--ink)" }} />
-                    <input value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} inputMode="tel" maxLength={14} placeholder="(973) 000-0000" aria-label="Phone"
+                    <input value={phone} onChange={(e) => setPhone(formatAsYouType(e.target.value))} inputMode="tel" maxLength={14} placeholder="(973) 000-0000" aria-label="Phone"
                       style={{ background: "transparent", border: "1px solid var(--hair)", padding: "11px 13px", fontSize: 15, color: "var(--ink)" }} />
                   </div>
                 </section>

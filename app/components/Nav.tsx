@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import CallOrText from "./CallOrText";
+import { site } from "@/app/lib/site";
 
 const LINKS = [
   { href: "#studio", label: "The Studio" },
@@ -108,22 +110,27 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
-            <a
-              href="tel:+19733130027"
-              onClick={() => setOpen(false)}
-              className="btn-fill mt-6 w-full justify-center"
+            <CallOrText
+              phone={site.phone}
+              smsBody={site.smsBody}
+              align="center"
+              className="mt-6 block"
+              onPick={() => setOpen(false)}
+              triggerClassName="btn-fill w-full justify-center"
             >
-              Call to book · (973) 313-0027
-            </a>
+              Call or text · {site.phone}
+            </CallOrText>
           </div>
         )}
       </header>
 
-      {/* fixed mobile money button: thumb-sized call circle, never overflows */}
-      <a
-        href="tel:+19733130027"
-        aria-label="Call First Class Nails and Spa at (973) 313-0027"
-        className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--lac)] text-cream shadow-lg shadow-[var(--lac-soft)] transition-transform hover:scale-105 md:hidden"
+      {/* fixed mobile money button: thumb-sized circle, opens call-or-text, never overflows */}
+      <CallOrText
+        phone={site.phone}
+        smsBody={site.smsBody}
+        placement="up"
+        className="fixed bottom-5 right-5 z-40 md:hidden"
+        triggerClassName="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--lac)] text-cream shadow-lg shadow-[var(--lac-soft)] transition-transform hover:scale-105"
       >
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
@@ -133,7 +140,8 @@ export default function Nav() {
             strokeLinejoin="round"
           />
         </svg>
-      </a>
+      </CallOrText>
+
     </>
   );
 }

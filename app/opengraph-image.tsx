@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { site } from "./lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -60,7 +61,7 @@ export default function OG() {
               First Class Nails &amp; Spa
             </div>
             <div style={{ fontSize: 22, color: "#8a7a72" }}>
-              129 S Orange Ave · (973) 313-0027
+              {`129 S Orange Ave · ${site.phone}`}
             </div>
           </div>
           <div

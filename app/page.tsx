@@ -6,6 +6,8 @@ import Reveal from "./components/Reveal";
 import LacquerStudio from "./components/LacquerStudio";
 import SpecimenRail from "./components/SpecimenRail";
 import BookTheColor from "./components/BookTheColor";
+import CallOrText from "./components/CallOrText";
+import { site } from "@/app/lib/site";
 
 const SERVICES = [
   { n: "Classic Manicure", d: "Shape, cuticle work, and a flawless single coat that lasts.", t: "Hands" },
@@ -294,10 +296,17 @@ export default function Home() {
                 </Row>
                 <Row label="Phone">
                   <a
-                    href="tel:+19733130027"
+                    href={site.phoneHref}
                     className="text-garnet underline-offset-4 hover:underline"
                   >
-                    (973) 313-0027
+                    {site.phone}
+                  </a>
+                  <span className="text-ink-dim"> · </span>
+                  <a
+                    href={site.smsHref}
+                    className="text-garnet underline-offset-4 hover:underline"
+                  >
+                    text us a photo
                   </a>
                 </Row>
               </dl>
@@ -360,13 +369,16 @@ export default function Home() {
                   Book
                 </h3>
                 <a
-                  href="tel:+19733130027"
+                  href={site.phoneHref}
                   className="mt-3 inline-block font-display text-[1.5rem] text-cream hover:text-[var(--lac)]"
                 >
-                  (973) 313-0027
+                  {site.phone}
                 </a>
                 <p className="mt-1 text-[0.86rem] text-cream/55">
-                  Walk-ins welcome
+                  Walk-ins welcome ·{" "}
+                  <a href={site.smsHref} className="underline underline-offset-4 hover:text-[var(--lac)]">
+                    text us a photo of the set
+                  </a>
                 </p>
               </div>
             </div>
